@@ -39,10 +39,10 @@ const thirdPartyCookieRules = [{
 function manifest(target) {
   const m = {
     manifest_version: 3,
-    name: 'Cookie Rejecter',
-    short_name: 'Cookie Rejecter',
+    name: 'NOPExtension',
+    short_name: 'NOPExtension',
     version: pkg.version,
-    description: 'Rejects non-essential cookies on every site: answers cookie pop-ups with "reject", blocks trackers and third-party cookies. Collects no data.',
+    description: 'Nixes Optional cookies, Protection Extension. Rejects non-essential cookies on every site: answers cookie pop-ups with "reject", blocks trackers and third-party cookies. Collects no data.',
     icons: { 16: 'icons/16.png', 32: 'icons/32.png', 48: 'icons/48.png', 128: 'icons/128.png' },
     permissions: ['storage', 'scripting', 'declarativeNetRequest', 'cookies', 'activeTab'],
     host_permissions: ['<all_urls>'],
@@ -54,7 +54,7 @@ function manifest(target) {
       all_frames: true,
     }],
     action: {
-      default_title: 'Cookie Rejecter',
+      default_title: 'NOPExtension',
       default_popup: 'popup.html',
       default_icon: { 16: 'icons/16.png', 32: 'icons/32.png' },
     },

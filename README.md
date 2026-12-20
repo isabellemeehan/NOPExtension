@@ -1,8 +1,10 @@
-# Cookie Rejecter
+# NOPExtension
+
+**Nixes Optional cookies, Protection Extension**
 
 [![Tests](https://github.com/isabellemeehan608-beep/cookie-reject-extension/actions/workflows/test.yml/badge.svg)](https://github.com/isabellemeehan608-beep/cookie-reject-extension/actions/workflows/test.yml)
 
-A free Chrome extension that says **no** to non-essential cookies on every website, automatically.
+NOPExtension is a free Chrome extension that says **no** to non-essential cookies on every website, automatically.
 No more clicking through "We value your privacy" pop-ups: it finds the "Reject all" button for you,
 blocks the trackers behind the pop-up, and keeps other sites' cookies out of the page.
 
@@ -101,7 +103,7 @@ The first time, install the test browser with `npx playwright install chromium`.
 | `src/settings.js` | Settings storage and site helpers |
 | `src/tracker-domains.txt` | Tracker domains to block |
 | `scripts/build.mjs` | Builds `dist/chrome` and `dist/firefox`, including the manifests and blocking rules |
-| `scripts/screenshots.mjs` | Takes the screenshots in `docs/` from the demo page in `demo/` |
+| `scripts/screenshots.mjs`, `compose-images.py` | Take the screenshots in `docs/` from the demo page in `demo/` and build the before/after image |
 | `tests/` | End-to-end tests and their test pages |
 
 ## Keeping pop-up rules up to date

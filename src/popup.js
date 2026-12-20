@@ -11,7 +11,7 @@ function renderStatus(status, enabled) {
   const el = $('status');
   el.className = 'status';
   if (!site) {
-    el.textContent = 'Cookie Rejecter does not run on this kind of page.';
+    el.textContent = 'NOPExtension does not run on this kind of page.';
   } else if (!enabled) {
     el.textContent = 'Paused on this site. Reload the page after turning it back on.';
     el.classList.add('warn');

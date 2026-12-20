@@ -113,7 +113,7 @@ async function handleContentMessage(msg, sender) {
       const enabled = settings.rejectBanners && !settings.pausedSites.includes(pageSite);
       if (frameId === 0) {
         await chrome.storage.session.remove(`tab-${tabId}`);
-        await setBadge(tabId, '', 'Cookie Rejecter');
+        await setBadge(tabId, '', 'NOPExtension');
       }
       const rules = {
         autoconsent: [],

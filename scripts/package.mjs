@@ -9,7 +9,7 @@ const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 const outDir = join(root, 'web-ext-artifacts');
 mkdirSync(outDir, { recursive: true });
 for (const target of ['chrome', 'firefox']) {
-  const zip = join(outDir, `cookie-rejecter-${target}-${version}.zip`);
+  const zip = join(outDir, `nopextension-${target}-${version}.zip`);
   rmSync(zip, { force: true });
   execFileSync('zip', ['-qr', zip, '.'], { cwd: join(root, 'dist', target) });
   console.log(`Wrote ${zip}`);
