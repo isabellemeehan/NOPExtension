@@ -127,3 +127,35 @@ test('popup shows the rejected pop-up and can pause a site', async () => {
   await popup.close();
   await page.close();
 });
+
+test('web pages cannot change settings or delete cookies through the content script', async () => {
+  const page = await context.newPage();
+  await page.goto(url('shop.test', 'cookieyes.html'));
+  await page.waitForTimeout(500);
+  const sw = context.serviceWorkers()[0];
+  // Send from a content script context: run in the extension's isolated world of the page.
+  const tabId = await sw.evaluate(async () => (await chrome.tabs.query({ url: '*://shop.test/*' }))[0].id);
+  await sw.evaluate(async (id) => {
+    await chrome.scripting.executeScript({
+      target: { tabId: id },
+      func: () => chrome.runtime.sendMessage({ type: 'popup:saveSettings', patch: { rejectBanners: false, pausedSites: ['news.test'] } }),
+    });
+  }, tabId);
+  await page.waitForTimeout(500);
+  const { settings } = await sw.evaluate(() => chrome.storage.local.get('settings'));
+  assert.notEqual(settings && settings.rejectBanners, false);
+  assert.ok(!(settings && settings.pausedSites || []).includes('news.test'));
+
+  // The popup's own messages are still checked: unknown keys and bad sites are dropped.
+  const popup = await context.newPage();
+  await popup.goto(`chrome-extension://${extensionId}/popup.html`);
+  const saved = await popup.evaluate(() => chrome.runtime.sendMessage({
+    type: 'popup:saveSettings',
+    patch: { pausedSites: ['ok.test', 'not a site', 42], evil: true },
+  }));
+  assert.deepEqual(saved.pausedSites, ['ok.test']);
+  assert.equal(saved.evil, undefined);
+  await popup.evaluate(() => chrome.runtime.sendMessage({ type: 'popup:saveSettings', patch: { pausedSites: [] } }));
+  await popup.close();
+  await page.close();
+});

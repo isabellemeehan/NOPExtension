@@ -123,12 +123,17 @@ async function handleContentMessage(msg, sender) {
       break;
     }
     case 'eval': {
+      // Only run the fixed, bundled Autoconsent snippets, never anything named by the page.
+      const snippet = typeof msg.snippetId === 'string' && Object.hasOwn(evalSnippets, msg.snippetId)
+        ? evalSnippets[msg.snippetId]
+        : null;
       let result = false;
       try {
+        if (!snippet) throw new Error('unknown snippet');
         const [res] = await chrome.scripting.executeScript({
           target: { tabId, frameIds: [frameId] },
           world: 'MAIN',
-          func: evalSnippets[msg.snippetId],
+          func: snippet,
         });
         result = res && res.result;
       } catch {
@@ -157,9 +162,41 @@ async function handleContentMessage(msg, sender) {
   }
 }
 
+// ---- Input checks for messages that change settings or delete cookies ----
+
+const BOOLEAN_SETTINGS = ['rejectBanners', 'blockTrackers', 'blockThirdPartyCookies'];
+const SITE_PATTERN = /^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]{2,63}$/;
+const MAX_PAUSED_SITES = 1000;
+
+function isSite(value) {
+  return typeof value === 'string' && SITE_PATTERN.test(value) && siteOf(value) === value;
+}
+
+/** Keeps only known settings with the right types; drops anything else. */
+function cleanSettingsPatch(patch) {
+  const clean = {};
+  if (!patch || typeof patch !== 'object') return clean;
+  for (const key of BOOLEAN_SETTINGS) {
+    if (typeof patch[key] === 'boolean') clean[key] = patch[key];
+  }
+  if (Array.isArray(patch.pausedSites)) {
+    clean.pausedSites = [...new Set(patch.pausedSites.filter(isSite))].slice(0, MAX_PAUSED_SITES);
+  }
+  return clean;
+}
+
+/** True only for the extension's own pages (the popup), never for content scripts in web pages. */
+function isFromExtensionPage(sender) {
+  // Content scripts report the web page's URL here, so only extension pages pass.
+  return sender.id === chrome.runtime.id
+    && typeof sender.url === 'string'
+    && sender.url.startsWith(chrome.runtime.getURL(''));
+}
+
 async function handlePopupMessage(msg) {
   switch (msg.type) {
     case 'popup:getState': {
+      if (!Number.isInteger(msg.tabId)) return undefined;
       const [settings, status, { stats }] = await Promise.all([
         getSettings(),
         getTabStatus(msg.tabId),
@@ -175,8 +212,9 @@ async function handlePopupMessage(msg) {
       return { settings, status, stats: stats || { bannersRejected: 0 }, trackersBlocked };
     }
     case 'popup:saveSettings':
-      return saveSettings(msg.patch);
+      return saveSettings(cleanSettingsPatch(msg.patch));
     case 'popup:clearSiteCookies':
+      if (!isSite(msg.site)) return { removed: 0 };
       return clearSiteCookies(msg.site);
     default:
       return undefined;
@@ -202,10 +240,15 @@ async function clearSiteCookies(site) {
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (msg && typeof msg.type === 'string' && msg.type.startsWith('popup:')) {
+  if (!msg || typeof msg.type !== 'string' || sender.id !== chrome.runtime.id) return false;
+  if (msg.type.startsWith('popup:')) {
+    // Settings and cookie deletion are only for the popup. A content script runs inside
+    // web pages, so a message from one could come from a compromised page process.
+    if (!isFromExtensionPage(sender)) return false;
     handlePopupMessage(msg).then(sendResponse, () => sendResponse(undefined));
     return true; // keep the channel open for the async reply
   }
+  if (!sender.tab) return false;
   handleContentMessage(msg, sender).catch(() => {});
   return false;
 });

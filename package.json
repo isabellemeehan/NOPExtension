@@ -19,6 +19,6 @@
   "devDependencies": {
     "esbuild": "^0.25.0",
     "playwright": "^1.63.0",
-    "web-ext": "^8.0.0"
+    "web-ext": "^10.10.0"
   }
 }
