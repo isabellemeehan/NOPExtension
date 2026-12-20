@@ -2,7 +2,7 @@
 
 **Nixes Optional cookies, Protection Extension**
 
-[![Tests](https://github.com/isabellemeehan608-beep/cookie-reject-extension/actions/workflows/test.yml/badge.svg)](https://github.com/isabellemeehan608-beep/cookie-reject-extension/actions/workflows/test.yml)
+[![Tests](https://github.com/isabellemeehan608-beep/NOPExtension/actions/workflows/test.yml/badge.svg)](https://github.com/isabellemeehan608-beep/NOPExtension/actions/workflows/test.yml)
 
 NOPExtension is a free Chrome extension that says **no** to non-essential cookies on every website, automatically.
 No more clicking through "We value your privacy" pop-ups: it finds the "Reject all" button for you,

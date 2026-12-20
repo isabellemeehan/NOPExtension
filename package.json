@@ -1,5 +1,5 @@
 {
-  "name": "cookie-reject-extension",
+  "name": "nopextension",
   "version": "0.1.0",
   "private": true,
   "description": "NOPExtension (Nixes Optional cookies, Protection Extension): free browser extension that rejects non-essential cookies automatically.",
