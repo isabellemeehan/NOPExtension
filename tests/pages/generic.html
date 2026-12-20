@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html><head><title>Unknown banner test</title></head>
+<body>
+<h1>Site with a home-made cookie pop-up</h1>
+<p>Lorem ipsum dolor sit amet.</p>
+<div id="my-banner" role="dialog" style="position:fixed;bottom:0;left:0;right:0;padding:20px;background:#eee;z-index:99">
+  <p>This website uses cookies to improve your experience and for advertising. You can accept all cookies or reject non-essential cookies.</p>
+  <button id="acc" onclick="window.choice='accept';document.getElementById('my-banner').remove()">Accept all cookies</button>
+  <button id="rej" onclick="window.choice='reject';document.getElementById('my-banner').remove()">Reject all</button>
+</div>
+</body></html>

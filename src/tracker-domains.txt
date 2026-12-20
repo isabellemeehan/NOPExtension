@@ -1,0 +1,94 @@
+# Known advertising and analytics domains.
+# Requests to these domains are blocked when they are third-party to the page,
+# so they cannot load scripts, pixels or set cookies.
+# One domain per line; subdomains are matched too. Lines starting with # are ignored.
+
+# Google ads and analytics
+google-analytics.com
+googletagmanager.com
+googletagservices.com
+googlesyndication.com
+googleadservices.com
+doubleclick.net
+adservice.google.com
+analytics.google.com
+
+# Meta, Microsoft, LinkedIn, TikTok, X, Snap, Pinterest, Yandex, Yahoo, Amazon
+connect.facebook.net
+bat.bing.com
+clarity.ms
+px.ads.linkedin.com
+snap.licdn.com
+analytics.tiktok.com
+ads-twitter.com
+analytics.twitter.com
+sc-static.net
+tr.snapchat.com
+ct.pinterest.com
+mc.yandex.ru
+mc.yandex.com
+analytics.yahoo.com
+amazon-adsystem.com
+
+# Analytics and session recording
+scorecardresearch.com
+quantserve.com
+quantcount.com
+hotjar.com
+hotjar.io
+mouseflow.com
+fullstory.com
+crazyegg.com
+mixpanel.com
+segment.io
+cdn.segment.com
+api.amplitude.com
+api2.amplitude.com
+cdn.amplitude.com
+heapanalytics.com
+chartbeat.com
+chartbeat.net
+statcounter.com
+hs-analytics.net
+hsadspixel.net
+
+# Ad exchanges, data brokers and verification
+criteo.com
+criteo.net
+taboola.com
+outbrain.com
+adnxs.com
+rubiconproject.com
+pubmatic.com
+openx.net
+casalemedia.com
+adsrvr.org
+bidswitch.net
+demdex.net
+omtrdc.net
+everesttech.net
+bluekai.com
+krxd.net
+exelator.com
+rlcdn.com
+agkn.com
+mathtag.com
+tapad.com
+adform.net
+smartadserver.com
+yieldmo.com
+sharethrough.com
+moatads.com
+doubleverify.com
+adsafeprotected.com
+adroll.com
+media.net
+advertising.com
+lijit.com
+33across.com
+teads.tv
+gumgum.com
+id5-sync.com
+liveintent.com
+crwdcntrl.net
+addthis.com

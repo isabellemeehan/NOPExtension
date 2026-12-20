@@ -1,0 +1,22 @@
+{
+  "name": "cookie-reject-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free browser extension that rejects non-essential cookies automatically.",
+  "license": "MPL-2.0",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint:firefox": "web-ext lint --source-dir dist/firefox",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "package": "npm run build && node scripts/package.mjs",
+    "update-rules": "npm install @duckduckgo/autoconsent@latest && npm run build"
+  },
+  "dependencies": {
+    "@duckduckgo/autoconsent": "^19.4.0",
+    "tldts": "^7.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "web-ext": "^8.0.0"
+  }
+}

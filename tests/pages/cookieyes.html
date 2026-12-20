@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html><head><title>CookieYes test</title></head>
+<body>
+<h1>Site using a known cookie pop-up (CookieYes)</h1>
+<div class="cky-consent-container" style="position:fixed;bottom:0;left:0;right:0;padding:20px;background:#eee">
+  We use cookies.
+  <button data-cky-tag="accept-button" onclick="window.choice='accept';document.querySelector('.cky-consent-container').remove()">Accept All</button>
+  <button data-cky-tag="reject-button" onclick="window.choice='reject';document.cookie='cookieyes-consent=advertisement:no;path=/';document.querySelector('.cky-consent-container').remove()">Reject All</button>
+</div>
+</body></html>

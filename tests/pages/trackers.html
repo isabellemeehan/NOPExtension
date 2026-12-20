@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><title>Tracker test</title></head>
+<body>
+<h1>Tracker test</h1>
+<script>
+  window.results = {};
+  function load(name, src) {
+    return new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = () => { window.results[name] = 'loaded'; resolve(); };
+      s.onerror = () => { window.results[name] = 'blocked'; resolve(); };
+      document.head.appendChild(s);
+    });
+  }
+</script>
+</body></html>

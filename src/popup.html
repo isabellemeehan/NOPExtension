@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookie Rejecter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/48.png" alt="" width="28" height="28">
+    <h1>Cookie Rejecter</h1>
+  </header>
+
+  <section class="site">
+    <p class="site-name" id="site">This page</p>
+    <p class="status" id="status">Checking for a cookie pop-up…</p>
+    <p class="trackers" id="trackers" hidden></p>
+  </section>
+
+  <section class="toggles">
+    <label class="toggle">
+      <span>On for this site</span>
+      <input type="checkbox" id="site-enabled" checked>
+    </label>
+  </section>
+
+  <details>
+    <summary>Settings</summary>
+    <label class="toggle">
+      <span>Reject cookie pop-ups</span>
+      <input type="checkbox" id="rejectBanners">
+    </label>
+    <label class="toggle">
+      <span>Block trackers</span>
+      <input type="checkbox" id="blockTrackers">
+    </label>
+    <label class="toggle">
+      <span>Block third-party cookies</span>
+      <input type="checkbox" id="blockThirdPartyCookies">
+    </label>
+  </details>
+
+  <button type="button" id="clear">Delete this site's cookies</button>
+  <p class="note" id="clear-result" role="status"></p>
+
+  <footer>
+    <span id="total">No cookie pop-ups rejected yet.</span> Nothing leaves your device.
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
