@@ -7,11 +7,8 @@ import { readFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createRequire } from 'node:module';
 
-const require = createRequire(import.meta.url);
-let chromium;
-try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(join(process.env.PLAYWRIGHT_PATH || '', 'playwright'))); }
+import { chromium } from 'playwright';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const extPath = join(here, '..', 'dist', 'chrome');

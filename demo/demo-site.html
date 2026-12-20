@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Daily Example</title>
+<style>
+  body { margin: 0; font: 16px/1.5 Georgia, serif; color: #222; background: #fafafa; }
+  header { background: #b3261e; color: #fff; padding: 14px 32px; font: 700 26px/1 system-ui, sans-serif; letter-spacing: -0.5px; }
+  nav { background: #fff; border-bottom: 1px solid #ddd; padding: 10px 32px; font: 14px system-ui, sans-serif; color: #555; }
+  nav span { margin-right: 22px; }
+  main { max-width: 760px; margin: 28px auto; padding: 0 24px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px; }
+  .byline { font: 13px system-ui, sans-serif; color: #777; margin-bottom: 18px; }
+  .photo { height: 190px; background: linear-gradient(135deg, #7aa7c7, #2f5d7c); border-radius: 6px; margin-bottom: 18px; }
+  .cky-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 10; }
+  .cky-consent-container { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 460px; background: #fff;
+    border-radius: 10px; padding: 26px 28px; z-index: 11; font: 15px/1.5 system-ui, sans-serif; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .cky-consent-container h2 { margin: 0 0 8px; font-size: 19px; }
+  .cky-consent-container p { margin: 0 0 18px; color: #444; }
+  .btns { display: flex; gap: 10px; justify-content: flex-end; }
+  .btns button { font: 600 14px system-ui, sans-serif; padding: 10px 16px; border-radius: 6px; border: 1px solid #b3261e; cursor: pointer; }
+  .accept { background: #b3261e; color: #fff; }
+  .reject, .settings { background: #fff; color: #b3261e; }
+</style></head>
+<body>
+<header>The Daily Example</header>
+<nav><span>World</span><span>Business</span><span>Tech</span><span>Science</span><span>Travel</span></nav>
+<main>
+  <h1>Scientists find a simple way to make cookies healthier</h1>
+  <div class="byline">By A. Reporter · 20 December 2026</div>
+  <div class="photo"></div>
+  <p>Researchers say a small change in baking time could reduce sugar content without changing the taste, according to a study published this week.</p>
+  <p>The team tested hundreds of recipes over two years and found consistent results across ovens and altitudes.</p>
+</main>
+<div class="cky-overlay"></div>
+<div class="cky-consent-container">
+  <h2>We value your privacy</h2>
+  <p>We and our 847 partners use cookies to personalise ads, measure performance and analyse how you use our site. Click "Accept All" to consent.</p>
+  <div class="btns">
+    <button class="settings" data-cky-tag="settings-button">Customise</button>
+    <button class="reject" data-cky-tag="reject-button" onclick="document.cookie='cookieyes-consent=advertisement:no;path=/';document.querySelector('.cky-consent-container').remove();document.querySelector('.cky-overlay').remove()">Reject All</button>
+    <button class="accept" data-cky-tag="accept-button" onclick="document.querySelector('.cky-consent-container').remove();document.querySelector('.cky-overlay').remove()">Accept All</button>
+  </div>
+</div>
+<script src="//www.google-analytics.com/analytics.js"></script>
+<script src="//connect.facebook.net/en_US/fbevents.js"></script>
+<script src="//securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+</body></html>

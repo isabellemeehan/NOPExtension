@@ -3,13 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "description": "Free browser extension that rejects non-essential cookies automatically.",
-  "license": "MPL-2.0",
+  "license": "MIT",
   "scripts": {
     "build": "node scripts/build.mjs",
     "lint:firefox": "web-ext lint --source-dir dist/firefox",
     "test": "npm run build && node --test tests/*.test.mjs",
     "package": "npm run build && node scripts/package.mjs",
-    "update-rules": "npm install @duckduckgo/autoconsent@latest && npm run build"
+    "update-rules": "npm install @duckduckgo/autoconsent@latest && npm run build",
+    "screenshots": "npm run build && node scripts/screenshots.mjs"
   },
   "dependencies": {
     "@duckduckgo/autoconsent": "^19.4.0",
@@ -17,6 +18,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
+    "playwright": "^1.63.0",
     "web-ext": "^8.0.0"
   }
 }
